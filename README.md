@@ -1,13 +1,13 @@
 # CronoTimer — Landing page
 
-Landing oficial de **CronoTimer 2.1.0**, el sistema de gestión para LAN centers y cibercafés.
+Landing oficial de **CronoTimer 2.1.5**, el sistema de gestión para LAN centers y cibercafés.
 Es un sitio estático (HTML + CSS + JavaScript, sin build) listo para publicar gratis en **GitHub Pages**.
 
 ---
 
 ## 1. Vista previa local
 
-Podés abrir `index.html` directamente con doble clic. Para probar las descargas y el fallback de GitHub Releases conviene levantar un servidor local:
+Podés abrir `index.html` directamente con doble clic. También podés probar las descargas con un servidor local.
 
 ```bash
 # Desde esta carpeta
@@ -22,11 +22,7 @@ Luego abrí `http://localhost:8200`.
 
 ## 2. Publicar en GitHub Pages
 
-1. Subí **el contenido de esta carpeta** a la raíz de tu repositorio.
-2. En GitHub abrí **Settings → Pages**.
-3. En *Build and deployment* elegí **Deploy from a branch**.
-4. Seleccioná la rama `main` y la carpeta **`/ (root)`**.
-5. Guardá y esperá unos minutos. GitHub te da la URL pública.
+El flujo de `.github/workflows/static.yml` publica la página al subir cambios a `main`. Las descargas públicas se sirven desde el release indicado en `js/config.js`.
 
 El archivo `.nojekyll` ya está incluido para que GitHub Pages no procese el sitio con Jekyll.
 
@@ -38,15 +34,15 @@ Todo lo comercial se edita en **`js/config.js`**:
 
 ```js
 window.SITE_CONFIG = {
-  version: '2.1.0',
+  version: '2.1.5',
   whatsapp: '51924589730',
   whatsappDisplay: '+51 924 589 730',
   email: 'kennyaquinoamachi@gmail.com',
 
   github: {
-    owner: 'TU_USUARIO',   // ← tu usuario de GitHub
-    repo: 'cronotimer',    // ← nombre del repositorio
-    releaseTag: 'v2.1.0'   // ← tag del release con los instaladores
+    owner: 'kennyaapro23',
+    repo: 'crono-timer-landing',
+    releaseTag: 'V2.1.5'
   },
 
   pricing: {
@@ -73,36 +69,28 @@ Cuando publiques el video en YouTube, pegá solo el ID en `tutorial.youtubeId` (
 
 ## 4. Instaladores y descargas
 
-La carpeta `downloads/` contiene los instaladores para probar la página en local:
+La carpeta `downloads/` contiene los archivos de la versión.
 
 | Archivo | Qué es |
 |---|---|
-| `CronoTimer-Setup-2.1.0.exe` | Servidor + panel de administración |
-| `NetControl Client Setup 2.1.0.exe` | Cliente para cada PC |
-| `CronoTimer-Setup-2.1.0.zip` | ZIP portable del servidor |
-| `NetControl Client-2.1.0-win.zip` | ZIP portable del cliente |
+| `CronoTimer-Setup-2.1.5.exe` | Servidor y panel de administración |
+| `CronoTimer.Client.Setup.2.1.5.exe` | Cliente para cada PC |
+| `CronoTimer-Instaladores-2.1.5.zip` | Ambos instaladores de Windows x64 |
 
-> **Importante:** GitHub rechaza archivos de más de **100 MB** en el repositorio. Los ZIP superan ese límite, así que **no los subas con `git add`**. La carpeta ya está excluida en `.gitignore`.
+Los instaladores y el ZIP figuran en `.gitignore`. Se distribuyen como archivos adjuntos del release.
 
 ### Subir los instaladores a GitHub Releases
 
 1. En tu repositorio abrí **Releases → Draft a new release**.
-2. Usá el tag **`v2.1.0`** (el mismo que pusiste en `config.js`).
-3. Adjuntá los cuatro archivos con **exactamente estos nombres**:
-   - `CronoTimer-Setup-2.1.0.exe`
-   - `NetControl Client Setup 2.1.0.exe`
-   - `CronoTimer-Setup-2.1.0.zip`
-   - `NetControl Client-2.1.0-win.zip`
+2. Usá el tag **`V2.1.5`** que figura en `js/config.js`.
+3. Adjuntá los tres archivos con los nombres de la tabla.
 4. Publicá el release.
 
-La página intenta primero el archivo local; si no existe en el servidor, abre automáticamente el asset del release de GitHub. No hace falta cambiar el HTML.
+Al abrir el sitio desde el disco o en `localhost`, los botones descargan desde `downloads/`. En el sitio público abren los archivos de GitHub Releases.
 
 ### Verificar los instaladores
 
-Los hashes SHA-256 están publicados en las tarjetas de descarga:
-
-- Servidor: `D7B25614B861DCD06DFB0A29063E1298EE33BC74343C53FE5F89A0CE851D8708`
-- Cliente: `CD45E834277CFEC31BB2FC0D7361005EA132E178EA1EEF6D02BC6A5B15EBB8AB`
+Cada tarjeta de descarga incluye el SHA-256 de su instalador. En PowerShell podés calcularlo con `Get-FileHash -Algorithm SHA256` y la ruta del archivo.
 
 ---
 
@@ -135,7 +123,7 @@ Los hashes SHA-256 están publicados en las tarjetas de descarga:
 - **Cómo funciona**: instalación en cuatro pasos y note de red local sin internet.
 - **Tutorial**: bloque preparado para el video de YouTube.
 - **Planes**: licencia anual, permanente y cotización para varias sedes, con calculadora según cantidad de PCs.
-- **Descargas**: instaladores, ZIP portables, requisitos, pasos de instalación y hashes.
+- La sección **Descargas** reúne los instaladores, el ZIP con ambos archivos, los requisitos y los hashes.
 - **FAQ** y cierre con contacto por WhatsApp.
 
 ---

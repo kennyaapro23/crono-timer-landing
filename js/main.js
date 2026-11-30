@@ -13,7 +13,7 @@
 
   /* ── Año y versión ─────────────────────────────────────────────────────── */
   $$('#year').forEach(el => { el.textContent = new Date().getFullYear() })
-  $$('[data-version]').forEach(el => { el.textContent = cfg.version || '2.1.0' })
+  $$('[data-version]').forEach(el => { if (cfg.version) el.textContent = cfg.version })
   $$('[data-release-date]').forEach(el => { el.textContent = cfg.releaseDate || '' })
   $$('[data-wa-display]').forEach(el => { el.textContent = cfg.whatsappDisplay || '' })
   $$('[data-email]').forEach(el => {
@@ -368,45 +368,10 @@
     const releaseUrl = releaseAsset(item.file)
     const localPath = typeof item.local === 'string' ? item.local.trim() : ''
 
-    // Si existe una ruta local, se prueba primero.
-    // Si no existe, se utiliza directamente GitHub Releases.
-    link.href = localPath || releaseUrl || '#'
-
-    if (localPath) {
-      link.setAttribute('download', '')
-    } else {
-      link.removeAttribute('download')
-    }
-
-    link.addEventListener('click', async (e) => {
-      // No consultar una ruta vacía: fetch('') devuelve la propia página HTML.
-      if (localPath && location.protocol !== 'file:') {
-        try {
-          const res = await fetch(localPath, {
-            method: 'HEAD',
-            cache: 'no-store'
-          })
-          if (res.ok) return
-        } catch {
-          // El archivo local no está disponible.
-        }
-      } else if (localPath && location.protocol === 'file:') {
-        return
-      }
-
-      if (!releaseUrl) {
-        e.preventDefault()
-        showToast(
-          'El instalador aún no está publicado. Subilo a GitHub Releases y configurá js/config.js.',
-          'error'
-        )
-        return
-      }
-
-      // Descarga directamente el ejecutable desde GitHub.
-      e.preventDefault()
-      window.location.href = releaseUrl
-    })
+    const localPreview = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+    const useLocal = localPath && (localPreview || !releaseUrl)
+    link.href = (useLocal ? localPath : releaseUrl) || link.href
+    link.toggleAttribute('download', Boolean(useLocal))
   })
 
   /* ── Copiar SHA-256 ─────────────────────────────────────────────────────── */
