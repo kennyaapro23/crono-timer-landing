@@ -7,7 +7,7 @@
 window.SITE_CONFIG = {
   brand: 'CronoTimer',
   version: '2.1.5',
-  releaseDate: '29/11/2026',
+  releaseDate: '30/11/2026',
 
   // Contacto comercial
   whatsapp: '51924589730',
