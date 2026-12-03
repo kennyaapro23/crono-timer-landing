@@ -28,7 +28,7 @@ window.SITE_CONFIG = {
       file: 'CronoTimer-Setup-2.1.7.exe',
       local: 'downloads/CronoTimer-Setup-2.1.7.exe',
       size: '85,8 MiB',
-      sha256: '07C5C8F1D6A47E32062D6E8C155914B535FDEBEFDA3B9A3E2A87E4F57CD0AFA2'
+      sha256: '07C5C8F1D6A47E32062D6E8C155914B535FDEBEFDA3B9A3E2A87E4F57CD0AFA3'
     },
 
     client: {
