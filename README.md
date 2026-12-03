@@ -1,6 +1,6 @@
 # CronoTimer — Landing page
 
-Landing oficial de **CronoTimer 2.1.5**, el sistema de gestión para LAN centers y cibercafés.
+Landing oficial de **CronoTimer 2.1.7**, el sistema de gestión para LAN centers y cibercafés.
 Es un sitio estático (HTML + CSS + JavaScript, sin build) listo para publicar gratis en **GitHub Pages**.
 
 ---
@@ -34,7 +34,7 @@ Todo lo comercial se edita en **`js/config.js`**:
 
 ```js
 window.SITE_CONFIG = {
-  version: '2.1.5',
+  version: '2.1.7',
   whatsapp: '51924589730',
   whatsappDisplay: '+51 924 589 730',
   email: 'kennyaquinoamachi@gmail.com',
@@ -42,7 +42,7 @@ window.SITE_CONFIG = {
   github: {
     owner: 'kennyaapro23',
     repo: 'crono-timer-landing',
-    releaseTag: 'V2.1.5'
+    releaseTag: 'V2.1.7'
   },
 
   pricing: {
@@ -73,16 +73,16 @@ La carpeta `downloads/` contiene los archivos de la versión.
 
 | Archivo | Qué es |
 |---|---|
-| `CronoTimer-Setup-2.1.5.exe` | Servidor y panel de administración |
-| `CronoTimer.Client.Setup.2.1.5.exe` | Cliente para cada PC |
-| `CronoTimer-Instaladores-2.1.5.zip` | Ambos instaladores de Windows x64 |
+| `CronoTimer-Setup-2.1.7.exe` | Servidor y panel de administración |
+| `CronoTimer.Client.Setup.2.1.7.exe` | Cliente para cada PC |
+| `CronoTimer-Instaladores-2.1.7.zip` | Ambos instaladores de Windows x64 |
 
 Los instaladores y el ZIP figuran en `.gitignore`. Se distribuyen como archivos adjuntos del release.
 
 ### Subir los instaladores a GitHub Releases
 
 1. En tu repositorio abrí **Releases → Draft a new release**.
-2. Usá el tag **`V2.1.5`** que figura en `js/config.js`.
+2. Usá el tag **`V2.1.7`** que figura en `js/config.js`.
 3. Adjuntá los tres archivos con los nombres de la tabla.
 4. Publicá el release.
 
