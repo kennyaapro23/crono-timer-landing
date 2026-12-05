@@ -435,17 +435,18 @@
       })
     }
     const renderDemo = () => {
-      const item = meta[demo.mode][demo.module]
-      if (!item) return
-      demoModeLabel && (demoModeLabel.textContent = demo.mode === 'server' ? 'Servidor' : 'Cliente')
-      demoTitle && (demoTitle.textContent = item.title)
-      demoPath && (demoPath.textContent = item.path)
-      demoStateLabel && (demoStateLabel.textContent = item.state)
       try {
+        const item = meta[demo.mode][demo.module]
+        if (!item) return
+        demoModeLabel && (demoModeLabel.textContent = demo.mode === 'server' ? 'Servidor' : 'Cliente')
+        demoTitle && (demoTitle.textContent = item.title)
+        demoPath && (demoPath.textContent = item.path)
+        demoStateLabel && (demoStateLabel.textContent = item.state)
         demoStage.innerHTML = renderers[demo.module]?.() || ''
       } catch (error) {
         console.error('CronoTimer demo render error', error)
-        demoStage.innerHTML = '<div class="sandbox-error"><strong>No se pudo cargar esta vista de demo.</strong><span>Recarga la página para intentarlo de nuevo.</span></div>'
+        const detail = escapeHtml(error?.message || String(error))
+        demoStage.innerHTML = '<div class="sandbox-error"><strong>No se pudo cargar esta vista de demo.</strong><span>Recarga la página para intentarlo de nuevo.</span><code>' + detail + '</code></div>'
       }
       setActiveButtons()
     }
