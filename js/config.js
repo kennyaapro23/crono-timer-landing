@@ -33,7 +33,7 @@ window.SITE_CONFIG = {
 
     client: {
       label: 'Cliente para cada PC',
-      file: 'CronoTimer Client Setup 2.1.9.exe',
+      file: 'CronoTimer.Client.Setup.2.1.9.exe',
       local: 'downloads/CronoTimer Client Setup 2.1.9.exe',
       size: '79,8 MiB',
       sha256: '5A6F4A6B480B0CB4B2A36A58E6EC60C569AC9F2BC450CD0132C4AD8ACCB71BA3'

@@ -80,7 +80,7 @@ La carpeta `downloads/` contiene los archivos de la versión.
 | Archivo | Qué es |
 |---|---|
 | `CronoTimer-Setup-2.1.9.exe` | Servidor y panel de administración |
-| `CronoTimer Client Setup 2.1.9.exe` | Cliente para cada PC |
+| `CronoTimer.Client.Setup.2.1.9.exe` | Cliente para cada PC |
 | `CronoTimer-Instaladores-2.1.9.zip` | Ambos instaladores de Windows x64 |
 
 Los instaladores y el ZIP figuran en `.gitignore`. Se distribuyen como archivos adjuntos del release.
