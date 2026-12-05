@@ -5,6 +5,7 @@
   const root = document.querySelector('[data-product-demo]')
   const stage = document.querySelector('[data-demo-stage]')
   if (!root || !stage || stage.dataset.demoReady === 'true') return
+  stage.innerHTML = '<div class="sandbox-loading">Cargando demo interactiva…</div>'
 
   const $$ = (selector, parent = root) => Array.from(parent.querySelectorAll(selector))
   const modeButtons = $$('[data-demo-mode]')
@@ -111,5 +112,10 @@
     sync()
   })
   stage.dataset.demoReady = 'true'
-  sync()
+  try {
+    sync()
+  } catch (error) {
+    console.error('CronoTimer sandbox bootstrap error', error)
+    stage.innerHTML = '<div class="sandbox-error"><strong>No se pudo cargar esta vista de demo.</strong><code>' + esc(error?.message || String(error)) + '</code></div>'
+  }
 })()
