@@ -314,6 +314,175 @@
     setMode('server')
   }
 
+  /* ── Demo funcional: sandbox visual con flujo de servidor y cliente ─────── */
+  const demoStage = $('[data-demo-stage]')
+  if (demoRoot && demoStage) {
+    const demo = {
+      mode: 'server',
+      module: 'stations',
+      selectedStation: 'PC 03',
+      loggedIn: false,
+      balance: 25,
+      cart: {},
+      orderFilter: 'all',
+      cashRange: 'Hoy',
+      sessionMinutes: 48
+    }
+    const meta = {
+      server: {
+        stations: { title: 'Mapa de estaciones en vivo', path: 'panel / estaciones', state: 'Operando' },
+        sessions: { title: 'Sesiones activas', path: 'panel / sesiones', state: 'En tiempo real' },
+        cash: { title: 'Caja y movimientos', path: 'panel / caja', state: 'Auditable' },
+        orders: { title: 'Pedidos y stock', path: 'panel / pedidos', state: 'Actualizado' },
+        customers: { title: 'Clientes y saldos', path: 'panel / clientes', state: 'Protegido' },
+        reports: { title: 'Reportes y métricas', path: 'panel / reportes', state: 'Listo para revisar' }
+      },
+      client: {
+        'client-login': { title: 'Acceso del cliente en pantalla completa', path: 'cliente / acceso', state: 'Disponible' },
+        'client-games': { title: 'Juegos y aplicaciones', path: 'cliente / juegos', state: 'Personalizable' },
+        'client-store': { title: 'Tienda con saldo disponible', path: 'cliente / tienda', state: 'Saldo protegido' },
+        'client-session': { title: 'Mi sesión: tiempo y saldo actual', path: 'cliente / mi sesión', state: 'Sincronizada' },
+        'client-history': { title: 'Historial del cliente', path: 'cliente / historial', state: 'Disponible' }
+      }
+    }
+    const stations = [
+      { id: 'PC 01', name: 'Kenny', state: 'active', time: '01:24:08', charge: 4.68, color: 'green' },
+      { id: 'PC 02', name: 'Libre', state: 'free', time: '—', charge: 0, color: 'blue' },
+      { id: 'PC 03', name: 'María L.', state: 'active', time: '00:42:16', charge: 1.26, color: 'green' },
+      { id: 'PC 04', name: 'Mantenimiento', state: 'maintenance', time: '—', charge: 0, color: 'purple' },
+      { id: 'PC 05', name: 'Diego R.', state: 'blocked', time: '00:10:32', charge: 0.52, color: 'amber' },
+      { id: 'PC 06', name: 'Libre', state: 'free', time: '—', charge: 0, color: 'blue' }
+    ]
+    const games = [
+      { name: 'Albion Online', kind: 'Steam', image: 'assets/screenshots/kiosco-tienda.png' },
+      { name: 'BOMBANANA! Demo', kind: 'Steam', image: 'assets/screenshots/panel-pedidos.png' },
+      { name: 'Dota 2', kind: 'Steam', image: 'assets/screenshots/panel-reportes.png' },
+      { name: 'Fall Guys', kind: 'Epic Games Store', image: 'assets/screenshots/panel-clientes.png' },
+      { name: 'Roblox', kind: 'Juego local', image: 'assets/screenshots/panel-estaciones.png' }
+    ]
+    const products = [
+      { id: 'cola', name: 'Coca Cola', price: 2.5, stock: 8, emoji: '🥤' },
+      { id: 'choc', name: 'Chocolate', price: 2, stock: 12, emoji: '🍫' },
+      { id: 'chips', name: 'Papas Lay', price: 1.5, stock: 6, emoji: '🍟' },
+      { id: 'water', name: 'Agua mineral', price: 1.2, stock: 14, emoji: '💧' }
+    ]
+    const orders = [
+      { id: '#1042', client: 'Kenny · PC 01', items: 'Coca Cola × 1', total: 2.5, status: 'Pendiente' },
+      { id: '#1041', client: 'María L. · PC 03', items: 'Papas Lay × 2', total: 3, status: 'En preparación' },
+      { id: '#1040', client: 'Diego R. · PC 05', items: 'Chocolate × 1', total: 2, status: 'Entregado' }
+    ]
+    const customers = [
+      { user: 'kennyaa', name: 'Kenny Aquino Amachi', pc: 'PC 01', balance: 495.27, sessions: 12 },
+      { user: 'marial', name: 'María López', pc: 'PC 03', balance: 28.5, sessions: 7 },
+      { user: 'diegor', name: 'Diego Rojas', pc: 'PC 05', balance: 12, sessions: 3 },
+      { user: 'visitante', name: 'Visitante libre', pc: '—', balance: 0, sessions: 0 }
+    ]
+    const icon = name => '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"></use></svg>'
+    const moneyDemo = value => 'S/ ' + Number(value).toFixed(2)
+    const escapeHtml = value => String(value).replace(/[&<>"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[char]))
+    const notifyDemo = message => {
+      if (typeof showToast === 'function') showToast(message, 'success')
+      else window.setTimeout(() => { if (typeof showToast === 'function') showToast(message, 'success') }, 0)
+    }
+    const statusLabel = value => ({ active: 'Activa', free: 'Libre', maintenance: 'Mantenimiento', blocked: 'Bloqueada' }[value] || value)
+
+    const renderStations = () => {
+      const selected = stations.find(item => item.id === demo.selectedStation) || stations[0]
+      return [
+        '<div class="sandbox-panel-head"><div><span class="sandbox-kicker">PANEL DE ADMINISTRACIÓN</span><h3>Estaciones</h3><p>Selecciona una PC para ver sus acciones.</p></div><div class="sandbox-head-actions"><button class="sandbox-ghost" data-demo-action="refresh">' + icon('refresh') + ' Actualizar</button><button class="sandbox-primary" data-demo-action="new-session">' + icon('zap') + ' Nueva sesión</button></div></div>',
+        '<div class="sandbox-kpis"><div><span>ACTIVAS</span><strong>2</strong><small>en curso</small></div><div><span>LIBRES</span><strong>2</strong><small>listas</small></div><div><span>SESIONES</span><strong>6</strong><small>hoy</small></div><div><span>CAJA HOY</span><strong>' + moneyDemo(512.7) + '</strong><small>+8.4%</small></div></div>',
+        '<div class="station-layout"><div class="station-grid">' + stations.map(item => '<button class="station-card ' + item.color + (item.id === demo.selectedStation ? ' is-selected' : '') + '" data-demo-action="select-station" data-station="' + item.id + '"><span class="station-card-top"><strong>' + item.id + '</strong><i class="station-dot"></i></span><span class="station-monitor">' + icon('monitor') + '<b>' + (item.state === 'active' ? item.time : '—') + '</b></span><span class="station-card-name">' + item.name + '</span><span class="station-card-state">' + statusLabel(item.state) + (item.charge ? ' · ' + moneyDemo(item.charge) : '') + '</span></button>').join('') + '</div><aside class="station-detail"><div class="detail-heading"><span>PC seleccionada</span><strong>' + selected.id + '</strong></div><div class="detail-row"><span>Cliente</span><b>' + selected.name + '</b></div><div class="detail-row"><span>Plan</span><b>' + (selected.state === 'active' ? 'Prepago · saldo' : 'Tarifa abierta') + '</b></div><div class="detail-row"><span>Tiempo</span><b>' + selected.time + '</b></div><div class="detail-row"><span>Cobro actual</span><b class="money">' + moneyDemo(selected.charge) + '</b></div><div class="detail-actions">' + ['Vender', 'Poner límite', 'Nota', 'Ver pantalla', 'Terminar', 'Apagar'].map(action => '<button data-demo-action="station-action" data-action="' + action + '">' + action + '</button>').join('') + '</div></aside></div>'
+      ].join('')
+    }
+    const renderSessions = () => '<div class="sandbox-panel-head"><div><span class="sandbox-kicker">OPERACIÓN</span><h3>Sesiones activas</h3><p>El tiempo se actualiza en tiempo real y respeta la tarifa elegida.</p></div><button class="sandbox-primary" data-demo-action="new-session">' + icon('zap') + ' Iniciar sesión</button></div><div class="sandbox-table-wrap"><table class="sandbox-table"><thead><tr><th>PC</th><th>Cliente</th><th>Plan</th><th>Inicio</th><th>Tiempo</th><th>Cobro</th><th></th></tr></thead><tbody>' + stations.filter(item => item.state === 'active' || item.state === 'blocked').map(item => '<tr><td><b>' + item.id + '</b></td><td>' + item.name + '</td><td><span class="table-tag green">Saldo</span></td><td>19:12</td><td class="mono">' + item.time + '</td><td class="money">' + moneyDemo(item.charge) + '</td><td><button class="table-action" data-demo-action="extend-session" data-station="' + item.id + '">+30 min</button></td></tr>').join('') + '</tbody></table></div><div class="sandbox-note">' + icon('wifi') + '<span>Prepago: la duración solo cambia cuando el operador amplía la sesión.</span></div>'
+    const renderCash = () => '<div class="sandbox-panel-head"><div><span class="sandbox-kicker">CAJA</span><h3>Ingresos y movimientos</h3><p>Cobros PC y recargas juntos; productos tienda se mantienen separados.</p></div><div class="cash-range">' + ['Hoy', 'Semana', 'Mes', 'Año'].map(range => '<button class="' + (demo.cashRange === range ? 'is-active' : '') + '" data-demo-action="cash-range" data-range="' + range + '">' + range + '</button>').join('') + '</div></div><div class="cash-cards"><div><span>COBROS + RECARGAS</span><strong>' + moneyDemo(564.82) + '</strong><small>historial conjunto</small></div><div><span>PRODUCTOS TIENDA</span><strong class="violet">' + moneyDemo(20) + '</strong><small>separado</small></div><div><span>EGRESOS</span><strong class="danger">−' + moneyDemo(1) + '</strong><small>retiros</small></div><div><span>TOTAL CAJA</span><strong>' + moneyDemo(583.82) + '</strong><small>' + demo.cashRange + '</small></div></div><div class="cash-history"><div class="cash-history-head"><strong>Historial · ' + demo.cashRange + '</strong><button class="sandbox-ghost" data-demo-action="cash-detail">Ver movimientos</button></div>' + [['08:01', 'Cobro PC', 'Kenny · PC 01', '+S/ 1.50', 'green'], ['07:42', 'Recarga', '@kennyaa · saldo', '+S/ 50.00', 'blue'], ['07:35', 'Producto tienda', 'Coca Cola · pedido #1042', '+S/ 2.50', 'violet'], ['07:10', 'Cobro PC', 'María L. · PC 03', '+S/ 3.00', 'green']].map(row => '<div class="cash-row"><span class="mono">' + row[0] + '</span><span class="table-tag ' + row[4] + '">' + row[1] + '</span><span>' + row[2] + '</span><b class="' + row[4] + '">' + row[3] + '</b></div>').join('') + '</div>'
+    const renderOrders = () => '<div class="sandbox-panel-head"><div><span class="sandbox-kicker">TIENDA</span><h3>Pedidos</h3><p>Entrega, cambia estado y conserva el historial de cada pedido.</p></div><span class="notification-pill">3 pendientes</span></div><div class="order-tabs">' + [['all', 'Todos'], ['pending', 'Pendientes'], ['done', 'Entregados']].map(tab => '<button class="' + (demo.orderFilter === tab[0] ? 'is-active' : '') + '" data-demo-action="order-filter" data-filter="' + tab[0] + '">' + tab[1] + '</button>').join('') + '</div><div class="order-list">' + orders.filter(order => demo.orderFilter === 'all' || (demo.orderFilter === 'pending' ? order.status !== 'Entregado' : order.status === 'Entregado')).map(order => '<article class="order-row"><div class="order-id"><strong>' + order.id + '</strong><span>' + order.client + '</span></div><div class="order-items">' + order.items + '</div><div><b>' + moneyDemo(order.total) + '</b><span class="table-tag ' + (order.status === 'Entregado' ? 'green' : 'amber') + '">' + order.status + '</span></div><button class="table-action" data-demo-action="order-status" data-order="' + order.id + '">' + (order.status === 'Entregado' ? 'Reabrir' : 'Marcar entregado') + '</button></article>').join('') + '</div>'
+    const renderCustomers = () => '<div class="sandbox-panel-head"><div><span class="sandbox-kicker">CLIENTES</span><h3>Cuentas y saldos</h3><p>Consulta saldo, sesiones y recarga sin abandonar el panel.</p></div><button class="sandbox-primary" data-demo-action="new-customer">+ Registrar cliente</button></div><div class="customer-search">' + icon('scan') + '<input aria-label="Buscar cliente" placeholder="Buscar por nombre, usuario o DNI..." data-demo-search /></div><div class="customer-list">' + customers.map(customer => '<article class="customer-row"><div class="avatar">' + customer.name.split(' ').map(part => part[0]).slice(0, 2).join('') + '</div><div class="customer-main"><strong>' + customer.name + '</strong><span>@' + customer.user + ' · ' + customer.pc + '</span></div><div><span class="customer-balance">' + moneyDemo(customer.balance) + '</span><small>' + customer.sessions + ' sesiones</small></div><button class="table-action" data-demo-action="recharge" data-user="' + customer.user + '">Recargar</button></article>').join('') + '</div>'
+    const renderReports = () => '<div class="sandbox-panel-head"><div><span class="sandbox-kicker">REPORTES</span><h3>Resumen del local</h3><p>Compara ingresos y ocupación por periodo.</p></div><button class="sandbox-ghost" data-demo-action="export-report">' + icon('download') + ' Exportar</button></div><div class="report-cards"><div><span>INGRESOS DEL MES</span><strong>' + moneyDemo(12840.5) + '</strong><small>↑ 12.8% vs. mes anterior</small></div><div><span>HORAS VENDIDAS</span><strong>842 h</strong><small>71% de ocupación</small></div><div><span>TICKET PROMEDIO</span><strong>' + moneyDemo(8.42) + '</strong><small>por sesión</small></div></div><div class="report-chart"><div class="chart-head"><strong>Ingresos por día</strong><span>Agosto 2026</span></div><div class="bars">' + [38, 54, 42, 68, 61, 78, 92, 70, 84, 66, 98, 76, 88, 72].map((height, index) => '<span style="--bar-height:' + height + '%" title="Día ' + (index + 1) + '"></span>').join('') + '</div><div class="chart-axis"><span>01</span><span>07</span><span>14</span><span>21</span><span>28</span></div></div>'
+    const renderClientLogin = () => demo.loggedIn ? '<div class="client-session-card"><div class="client-brand-lock">' + icon('check') + '</div><span class="sandbox-kicker">SESIÓN ACTIVA</span><h3>PC 07 · Kenny</h3><p>Tu cuenta está conectada y lista para jugar.</p><div class="client-session-stats"><div><span>TIEMPO RESTANTE</span><strong>01:41:18</strong></div><div><span>SALDO ACTUAL</span><strong>' + moneyDemo(demo.balance) + '</strong></div></div><button class="sandbox-ghost" data-demo-action="client-logout">Cerrar demo</button></div>' : '<div class="client-login-card"><div class="client-login-visual"><span class="client-lock">' + icon('lock') + '</span><strong>CronoTimer</strong><small>PC 07 · Disponible</small><span class="client-clock">09:32 p. m.</span></div><form class="client-login-form" data-demo-login><span class="sandbox-kicker">PC 07 · ACCESO</span><h3>Iniciar sesión</h3><label>Usuario<input name="user" placeholder="Tu usuario" autocomplete="off" /></label><label>Contraseña<input name="password" type="password" placeholder="Tu contraseña" /></label><button class="sandbox-primary" type="submit">Entrar ' + icon('arrow-right') + '</button><p>¿Sin cuenta? Pide al operador que inicie tu sesión.</p></form></div>'
+    const renderClientGames = () => '<div class="client-panel-head"><div><span class="sandbox-kicker">BIBLIOTECA</span><h3>Juegos y aplicaciones <small>(5)</small></h3><p>Accesos configurados por el operador para esta PC.</p></div><div class="client-search">' + icon('scan') + '<input placeholder="Buscar juegos" aria-label="Buscar juegos" /></div></div><div class="client-filter-row"><button class="is-active">Todos</button><button>Steam</button><button>Epic Games Store</button><button>Juego local</button></div><div class="game-grid">' + games.map(game => '<article class="game-card"><div class="game-art" style="--game-image:url(' + game.image + ')"><span class="game-platform">' + game.kind + '</span><button data-demo-action="launch-game" data-game="' + game.name + '">' + icon('play') + '</button></div><strong>' + game.name + '</strong><small>' + game.kind + '</small></article>').join('') + '</div>'
+    const cartRows = Object.entries(demo.cart).filter(([, quantity]) => quantity > 0).map(([id, quantity]) => { const product = products.find(item => item.id === id); return '<div class="cart-row"><span>' + product.emoji + '</span><div><strong>' + product.name + '</strong><small>' + quantity + ' × ' + moneyDemo(product.price) + '</small></div><b>' + moneyDemo(product.price * quantity) + '</b></div>' }).join('')
+    const cartTotal = Object.entries(demo.cart).reduce((total, [id, quantity]) => total + ((products.find(item => item.id === id)?.price || 0) * quantity), 0)
+    const renderClientStore = () => '<div class="client-panel-head"><div><span class="sandbox-kicker">TIENDA</span><h3>Compra desde tu PC</h3><p>El saldo se descuenta al confirmar el pedido.</p></div><div class="client-balance-badge"><span>Saldo</span><strong>' + moneyDemo(demo.balance) + '</strong></div></div><div class="store-layout"><div class="product-grid">' + products.map(product => '<article class="product-card"><div class="product-emoji">' + product.emoji + '</div><div><strong>' + product.name + '</strong><small>' + product.stock + ' disponibles</small></div><b>' + moneyDemo(product.price) + '</b><button data-demo-action="cart-add" data-product="' + product.id + '">+ Agregar</button></article>').join('') + '</div><aside class="cart-panel"><div class="cart-panel-head"><strong>Mi carrito</strong><span>' + Object.values(demo.cart).reduce((sum, qty) => sum + qty, 0) + ' artículos</span></div>' + (cartRows || '<div class="cart-empty">' + icon('bag') + '<span>Tu carrito está vacío</span></div>') + '<div class="cart-total"><span>Total</span><strong>' + moneyDemo(cartTotal) + '</strong></div><button class="sandbox-primary full" data-demo-action="checkout" ' + (!cartTotal ? 'disabled' : '') + '>Confirmar pedido</button>' + (cartTotal > demo.balance ? '<small class="insufficient">' + icon('alert') + ' Saldo insuficiente</small>' : '') + '</aside></div>'
+    const renderClientSession = () => '<div class="client-session-view"><span class="client-live-badge">' + icon('zap') + ' SESIÓN ACTIVA</span><span class="sandbox-kicker">PC 07 · KENNY</span><h3>Mi sesión</h3><div class="session-timer">00:' + String(Math.floor(demo.sessionMinutes / 60)).padStart(2, '0') + ':' + String(demo.sessionMinutes % 60).padStart(2, '0') + '</div><div class="session-cost"><span>PRECIO ACTUAL</span><strong>' + moneyDemo(1.5) + '</strong><small>Tarifa por minuto · saldo</small></div><div class="session-progress"><span style="width:64%"></span></div><div class="client-session-actions"><button class="sandbox-primary" data-demo-action="open-games">' + icon('grid') + ' Ver juegos</button><button class="sandbox-ghost" data-demo-action="request-operator">Pedir al operador</button></div><p class="client-help">Para extender o terminar tu sesión, acude al operador.</p></div>'
+    const renderClientHistory = () => '<div class="client-panel-head"><div><span class="sandbox-kicker">HISTORIAL</span><h3>Movimientos de Kenny</h3><p>Sesiones, recargas y compras ordenadas por fecha.</p></div><div class="client-balance-badge"><span>Saldo actual</span><strong>' + moneyDemo(demo.balance) + '</strong></div></div><div class="history-list"><div class="history-day">Jueves, 03 de diciembre</div>' + [['07:42 p. m.', 'Sesión', 'Tiempo jugado 7m · PC 07', '−S/ 0.13', 'red'], ['07:19 p. m.', 'Sesión', 'Tiempo jugado 30s · PC 07', '−S/ 0.02', 'red'], ['02:15 p. m.', 'Recarga', 'Saldo inicial · por @admin', '+S/ 500.00', 'blue'], ['01:58 p. m.', 'Tienda', 'Coca Cola · pedido #1042', '−S/ 2.50', 'violet']].map(row => '<div class="history-row"><span class="mono">' + row[0] + '</span><span class="table-tag ' + row[4] + '">' + row[1] + '</span><div><strong>' + row[2] + '</strong><small>Saldo · CronoTimer</small></div><b class="' + row[4] + '">' + row[3] + '</b></div>').join('') + '</div>'
+    const renderers = { stations: renderStations, sessions: renderSessions, cash: renderCash, orders: renderOrders, customers: renderCustomers, reports: renderReports, 'client-login': renderClientLogin, 'client-games': renderClientGames, 'client-store': renderClientStore, 'client-session': renderClientSession, 'client-history': renderClientHistory }
+
+    const setActiveButtons = () => {
+      modeButtons.forEach(button => {
+        const active = button.dataset.demoMode === demo.mode
+        button.classList.toggle('is-active', active)
+        button.setAttribute('aria-selected', String(active))
+        button.tabIndex = active ? 0 : -1
+      })
+      moduleGroups.forEach(group => { group.hidden = group.dataset.demoModules !== demo.mode })
+      moduleButtons.forEach(button => {
+        const active = button.dataset.demoModule === demo.module && button.closest('[data-demo-modules]')?.dataset.demoModules === demo.mode
+        button.classList.toggle('is-active', active)
+        button.setAttribute('aria-selected', String(active))
+        button.tabIndex = active ? 0 : -1
+      })
+    }
+    const renderDemo = () => {
+      const item = meta[demo.mode][demo.module]
+      if (!item) return
+      modeLabel && (modeLabel.textContent = demo.mode === 'server' ? 'Servidor' : 'Cliente')
+      title && (title.textContent = item.title)
+      path && (path.textContent = item.path)
+      stateLabel && (stateLabel.textContent = item.state)
+      demoStage.innerHTML = renderers[demo.module]?.() || ''
+      setActiveButtons()
+    }
+    const setDemoMode = mode => {
+      demo.mode = mode
+      demo.module = mode === 'server' ? 'stations' : 'client-login'
+      renderDemo()
+    }
+    modeButtons.forEach(button => button.addEventListener('click', () => setDemoMode(button.dataset.demoMode)))
+    moduleButtons.forEach(button => button.addEventListener('click', () => {
+      const mode = button.closest('[data-demo-modules]')?.dataset.demoModules
+      if (mode) demo.mode = mode
+      demo.module = button.dataset.demoModule
+      renderDemo()
+    }))
+    demoStage.addEventListener('submit', event => {
+      if (!event.target.matches('[data-demo-login]')) return
+      event.preventDefault()
+      demo.loggedIn = true
+      notifyDemo('Sesión demo iniciada en PC 07')
+      renderDemo()
+    })
+    demoStage.addEventListener('click', event => {
+      const target = event.target.closest('[data-demo-action]')
+      if (!target) return
+      const action = target.dataset.demoAction
+      if (action === 'select-station') demo.selectedStation = target.dataset.station
+      if (action === 'station-action') notifyDemo(target.dataset.action + ' ejecutado en ' + demo.selectedStation)
+      if (action === 'new-session') notifyDemo('Sesión demo creada en PC 02')
+      if (action === 'refresh') notifyDemo('Estaciones actualizadas')
+      if (action === 'extend-session') notifyDemo('Se añadieron 30 minutos a ' + target.dataset.station)
+      if (action === 'cash-range') demo.cashRange = target.dataset.range
+      if (action === 'cash-detail') notifyDemo('Historial completo disponible en Caja')
+      if (action === 'order-filter') demo.orderFilter = target.dataset.filter
+      if (action === 'order-status') notifyDemo('Pedido ' + target.dataset.order + ' actualizado')
+      if (action === 'new-customer') notifyDemo('Formulario de cliente listo para registrar')
+      if (action === 'recharge') { demo.balance += 10; notifyDemo('Recarga demo aplicada: +S/ 10.00') }
+      if (action === 'export-report') notifyDemo('Reporte demo preparado para exportar')
+      if (action === 'launch-game') notifyDemo('Abriendo ' + target.dataset.game)
+      if (action === 'client-logout') { demo.loggedIn = false; notifyDemo('Sesión demo cerrada') }
+      if (action === 'cart-add') { const id = target.dataset.product; demo.cart[id] = (demo.cart[id] || 0) + 1; notifyDemo('Producto añadido al carrito') }
+      if (action === 'checkout') {
+        const total = Object.entries(demo.cart).reduce((sum, [id, quantity]) => sum + ((products.find(item => item.id === id)?.price || 0) * quantity), 0)
+        if (total > demo.balance) notifyDemo('Saldo insuficiente para confirmar el pedido')
+        else { demo.balance -= total; demo.cart = {}; notifyDemo('Pedido enviado al operador') }
+      }
+      if (action === 'open-games') { demo.mode = 'client'; demo.module = 'client-games' }
+      if (action === 'request-operator') notifyDemo('Solicitud enviada al operador')
+      renderDemo()
+    })
+    setDemoMode('server')
+  }
+
   /* ── Lightbox ──────────────────────────────────────────────────────────── */
   const lightbox = $('#lightbox')
   const lightboxImg = $('#lightboxImg')
