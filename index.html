@@ -127,6 +127,7 @@
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <a href="#demo">Demo</a>
         <a href="#funciones">Funciones</a>
         <a href="#tienda">Tienda</a>
         <a href="#capturas">Capturas</a>
@@ -178,6 +179,10 @@
             <a class="btn btn-primary btn-lg" href="#descargas">
               <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
               Descargar gratis
+            </a>
+            <a class="btn btn-glass btn-lg" href="#demo">
+              <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+              Explorar demo
             </a>
             <a class="btn btn-glass btn-lg" href="#funciones">
               Ver funciones
@@ -361,6 +366,139 @@
             <p>El cliente descubre al servidor solo en la LAN en 50–200 ms, se registra por MAC y se reconecta si se reinicia. No necesitas internet ni nube para operar.</p>
             <span class="feature-tag">Red local</span>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DEMO INTERACTIVA ================= -->
+    <section class="section product-demo" id="demo">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="kicker">Demo de producción · v<span data-version>2.1.9</span></span>
+          <h2>Explora el sistema antes de instalarlo</h2>
+          <p>Alterna entre el panel del servidor y la experiencia del cliente. Cada pantalla usa capturas reales y datos de ejemplo para que entiendas el flujo completo en menos de un minuto.</p>
+        </div>
+
+        <div class="demo-shell" data-product-demo data-reveal>
+          <aside class="demo-rail" aria-label="Controles de la demo">
+            <div class="demo-rail-heading">
+              <span class="demo-live-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Entorno de muestra</strong>
+                <span>Solo lectura · red local</span>
+              </div>
+              <span class="demo-version">2.1.9</span>
+            </div>
+
+            <div class="demo-mode-switch" role="tablist" aria-label="Elegir producto">
+              <button class="demo-mode-btn is-active" type="button" role="tab" aria-selected="true" data-demo-mode="server">
+                <svg class="icon" aria-hidden="true"><use href="#i-server"/></svg>
+                Servidor
+              </button>
+              <button class="demo-mode-btn" type="button" role="tab" aria-selected="false" data-demo-mode="client" tabindex="-1">
+                <svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg>
+                Cliente
+              </button>
+            </div>
+
+            <div class="demo-module-group" data-demo-modules="server" role="tablist" aria-label="Módulos del servidor">
+              <span class="demo-group-label">Panel de administración</span>
+              <button class="demo-module-btn is-active" type="button" role="tab" aria-selected="true" data-demo-module="stations">
+                <svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg>
+                <span><strong>Estaciones</strong><small>Mapa y estados en vivo</small></span>
+              </button>
+              <button class="demo-module-btn" type="button" role="tab" aria-selected="false" data-demo-module="sessions" tabindex="-1">
+                <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+                <span><strong>Sesiones</strong><small>Tiempo y cobros activos</small></span>
+              </button>
+              <button class="demo-module-btn" type="button" role="tab" aria-selected="false" data-demo-module="cash" tabindex="-1">
+                <svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg>
+                <span><strong>Caja</strong><small>PC, recargas y tienda</small></span>
+              </button>
+              <button class="demo-module-btn" type="button" role="tab" aria-selected="false" data-demo-module="orders" tabindex="-1">
+                <svg class="icon" aria-hidden="true"><use href="#i-receipt"/></svg>
+                <span><strong>Pedidos</strong><small>Entrega y stock</small></span>
+              </button>
+              <button class="demo-module-btn" type="button" role="tab" aria-selected="false" data-demo-module="customers" tabindex="-1">
+                <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>
+                <span><strong>Clientes</strong><small>Saldos e historial</small></span>
+              </button>
+              <button class="demo-module-btn" type="button" role="tab" aria-selected="false" data-demo-module="reports" tabindex="-1">
+                <svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>
+                <span><strong>Reportes</strong><small>Ingresos y ocupación</small></span>
+              </button>
+            </div>
+
+            <div class="demo-module-group" data-demo-modules="client" role="tablist" aria-label="Módulos del cliente" hidden>
+              <span class="demo-group-label">Experiencia en cada PC</span>
+              <button class="demo-module-btn is-active" type="button" role="tab" aria-selected="true" data-demo-module="client-login">
+                <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+                <span><strong>Acceso</strong><small>Login y modo kiosco</small></span>
+              </button>
+              <button class="demo-module-btn" type="button" role="tab" aria-selected="false" data-demo-module="client-games" tabindex="-1">
+                <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>
+                <span><strong>Juegos y apps</strong><small>Biblioteca configurable</small></span>
+              </button>
+              <button class="demo-module-btn" type="button" role="tab" aria-selected="false" data-demo-module="client-store" tabindex="-1">
+                <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
+                <span><strong>Tienda</strong><small>Compra con saldo</small></span>
+              </button>
+              <button class="demo-module-btn" type="button" role="tab" aria-selected="false" data-demo-module="client-session" tabindex="-1">
+                <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+                <span><strong>Mi sesión</strong><small>Tiempo y saldo actual</small></span>
+              </button>
+              <button class="demo-module-btn" type="button" role="tab" aria-selected="false" data-demo-module="client-history" tabindex="-1">
+                <svg class="icon" aria-hidden="true"><use href="#i-receipt"/></svg>
+                <span><strong>Historial</strong><small>Sesiones y recargas</small></span>
+              </button>
+            </div>
+
+            <div class="demo-rail-foot">
+              <svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>
+              <span>Servidor y clientes trabajan dentro de tu LAN, incluso sin internet.</span>
+            </div>
+          </aside>
+
+          <div class="demo-preview" role="region" aria-live="polite" aria-label="Vista previa del sistema">
+            <div class="demo-preview-topbar">
+              <div class="demo-breadcrumb">
+                <span class="demo-breadcrumb-dot" aria-hidden="true"></span>
+                <span data-demo-mode-label>Servidor</span>
+                <span aria-hidden="true">/</span>
+                <strong data-demo-title>Mapa de estaciones en vivo</strong>
+              </div>
+              <span class="demo-sample-badge"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg> Datos de ejemplo</span>
+            </div>
+
+            <div class="demo-preview-screen">
+              <div class="demo-screen-chrome" aria-hidden="true">
+                <span class="demo-screen-brand"><span class="demo-screen-logo">⌁</span> CronoTimer</span>
+                <span class="demo-screen-path" data-demo-path>panel / estaciones</span>
+                <span class="demo-screen-status"><i></i> En línea</span>
+              </div>
+              <div class="demo-image-wrap">
+                <img data-demo-image src="assets/screenshots/panel-estaciones.png" width="1600" height="1000" alt="Panel de estaciones de CronoTimer" />
+                <span class="demo-image-shade" aria-hidden="true"></span>
+                <div class="demo-image-note">
+                  <span class="demo-note-kicker" data-demo-kicker>Panel de administración</span>
+                  <strong data-demo-description>Controla el estado de cada PC y actúa en segundos.</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo-preview-footer">
+              <div class="demo-stat"><span>Estado</span><strong data-demo-state>Operando</strong></div>
+              <div class="demo-stat"><span>Conexión</span><strong>LAN · 50–200 ms</strong></div>
+              <div class="demo-stat"><span>Datos</span><strong>100% locales</strong></div>
+              <a class="demo-cta" href="#descargas">Instalar esta versión <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-proof" data-reveal>
+          <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Servidor con panel, caja y reportes</span>
+          <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Cliente en pantalla completa</span>
+          <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Misma versión en toda la red</span>
         </div>
       </div>
     </section>

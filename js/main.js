@@ -147,6 +147,173 @@
   })
   if (galleryTabs.length) showShot(galleryTabs[0].dataset.shot)
 
+  /* ── Demo visual del frontend servidor + cliente ───────────────────────── */
+  const demoRoot = $('[data-product-demo]')
+  if (demoRoot) {
+    const demoData = {
+      server: {
+        stations: {
+          title: 'Mapa de estaciones en vivo',
+          path: 'panel / estaciones',
+          kicker: 'Panel de administración',
+          description: 'Controla el estado de cada PC y actúa en segundos.',
+          image: 'assets/screenshots/panel-estaciones.png',
+          alt: 'Panel de administración con mapa de estaciones y sesiones activas',
+          state: 'Operando'
+        },
+        sessions: {
+          title: 'Sesiones y consumos en curso',
+          path: 'panel / sesiones',
+          kicker: 'Operación',
+          description: 'Tiempo, plan y cobro visibles desde una sola fila.',
+          image: 'assets/screenshots/panel-sesiones.png',
+          alt: 'Panel de sesiones activas con tiempos y clientes',
+          state: 'En tiempo real'
+        },
+        cash: {
+          title: 'Caja con totales separados',
+          path: 'panel / caja',
+          kicker: 'Caja',
+          description: 'Cobros y recargas van juntos; la tienda queda separada.',
+          image: 'assets/screenshots/caja-2.1.7.png',
+          alt: 'Módulo de caja con cobros, recargas y productos de tienda separados',
+          state: 'Auditable'
+        },
+        orders: {
+          title: 'Pedidos y stock en movimiento',
+          path: 'panel / pedidos',
+          kicker: 'Tienda',
+          description: 'Entrega, edita o cancela pedidos sin perder el historial.',
+          image: 'assets/screenshots/panel-pedidos-todos.png',
+          alt: 'Módulo de pedidos con productos, clientes y estados',
+          state: 'Actualizado'
+        },
+        customers: {
+          title: 'Clientes, saldo e historial',
+          path: 'panel / clientes',
+          kicker: 'Clientes',
+          description: 'Recarga una cuenta y revisa cada movimiento registrado.',
+          image: 'assets/screenshots/panel-clientes.png',
+          alt: 'Módulo de clientes con saldos y datos de contacto',
+          state: 'Protegido'
+        },
+        reports: {
+          title: 'Reportes para decidir mejor',
+          path: 'panel / reportes',
+          kicker: 'Reportes',
+          description: 'Compara horas, ingresos y ocupación de tu local.',
+          image: 'assets/screenshots/panel-reportes.png',
+          alt: 'Panel de reportes de ingresos y ocupación',
+          state: 'Listo para revisar'
+        }
+      },
+      client: {
+        'client-login': {
+          title: 'Acceso del cliente en pantalla completa',
+          path: 'cliente / acceso',
+          kicker: 'Cliente CronoTimer',
+          description: 'La PC muestra el login, el estado y el nombre de la estación.',
+          image: 'assets/screenshots/kiosco-login.png',
+          alt: 'Pantalla de acceso del cliente CronoTimer en modo kiosco',
+          state: 'Disponible'
+        },
+        'client-games': {
+          title: 'Juegos y aplicaciones configurables',
+          path: 'cliente / juegos',
+          kicker: 'Biblioteca del cliente',
+          description: 'El usuario abre sus juegos, apps portables y accesos locales.',
+          image: 'assets/screenshots/kiosco-tienda.png',
+          alt: 'Vista del cliente CronoTimer en pantalla completa',
+          state: 'Personalizable'
+        },
+        'client-store': {
+          title: 'Tienda con saldo disponible',
+          path: 'cliente / tienda',
+          kicker: 'Tienda del kiosco',
+          description: 'El cliente compra y recibe aviso inmediato si el saldo no alcanza.',
+          image: 'assets/screenshots/kiosco-tienda.png',
+          alt: 'Tienda del kiosco con productos, stock y saldo del cliente',
+          state: 'Saldo protegido'
+        },
+        'client-session': {
+          title: 'Mi sesión: tiempo y saldo actual',
+          path: 'cliente / mi sesión',
+          kicker: 'Sesión activa',
+          description: 'El cliente consulta el tiempo restante y el precio actual sin ver datos sensibles.',
+          image: 'assets/screenshots/kiosco-login.png',
+          alt: 'Vista de sesión del cliente CronoTimer',
+          state: 'Sincronizada'
+        },
+        'client-history': {
+          title: 'Historial claro para el cliente',
+          path: 'cliente / historial',
+          kicker: 'Historial',
+          description: 'Sesiones, recargas y cobros se muestran ordenados por fecha.',
+          image: 'assets/screenshots/kiosco-login.png',
+          alt: 'Historial de actividad del cliente CronoTimer',
+          state: 'Disponible'
+        }
+      }
+    }
+
+    const modeButtons = $$('[data-demo-mode]', demoRoot)
+    const moduleGroups = $$('[data-demo-modules]', demoRoot)
+    const moduleButtons = $$('[data-demo-module]', demoRoot)
+    const imageWrap = $('.demo-image-wrap', demoRoot)
+    const image = $('[data-demo-image]', demoRoot)
+    const modeLabel = $('[data-demo-mode-label]', demoRoot)
+    const title = $('[data-demo-title]', demoRoot)
+    const path = $('[data-demo-path]', demoRoot)
+    const kicker = $('[data-demo-kicker]', demoRoot)
+    const description = $('[data-demo-description]', demoRoot)
+    const stateLabel = $('[data-demo-state]', demoRoot)
+    let currentMode = 'server'
+
+    const setModule = (mode, key) => {
+      const item = demoData[mode]?.[key]
+      if (!item || !image) return
+      moduleButtons.forEach(button => {
+        const active = button.dataset.demoModule === key && button.closest('[data-demo-modules]')?.dataset.demoModules === mode
+        button.classList.toggle('is-active', active)
+        button.setAttribute('aria-selected', String(active))
+        button.tabIndex = active ? 0 : -1
+      })
+      imageWrap?.classList.add('is-changing')
+      window.setTimeout(() => {
+        image.src = item.image
+        image.alt = item.alt
+        modeLabel && (modeLabel.textContent = mode === 'server' ? 'Servidor' : 'Cliente')
+        title && (title.textContent = item.title)
+        path && (path.textContent = item.path)
+        kicker && (kicker.textContent = item.kicker)
+        description && (description.textContent = item.description)
+        stateLabel && (stateLabel.textContent = item.state)
+        imageWrap?.classList.remove('is-changing')
+      }, reduceMotion ? 0 : 120)
+    }
+
+    const setMode = (mode) => {
+      if (!demoData[mode]) return
+      currentMode = mode
+      modeButtons.forEach(button => {
+        const active = button.dataset.demoMode === mode
+        button.classList.toggle('is-active', active)
+        button.setAttribute('aria-selected', String(active))
+        button.tabIndex = active ? 0 : -1
+      })
+      moduleGroups.forEach(group => { group.hidden = group.dataset.demoModules !== mode })
+      const first = moduleButtons.find(button => button.closest('[data-demo-modules]')?.dataset.demoModules === mode)
+      if (first) setModule(mode, first.dataset.demoModule)
+    }
+
+    modeButtons.forEach(button => button.addEventListener('click', () => setMode(button.dataset.demoMode)))
+    moduleButtons.forEach(button => button.addEventListener('click', () => {
+      const mode = button.closest('[data-demo-modules]')?.dataset.demoModules || currentMode
+      setModule(mode, button.dataset.demoModule)
+    }))
+    setMode('server')
+  }
+
   /* ── Lightbox ──────────────────────────────────────────────────────────── */
   const lightbox = $('#lightbox')
   const lightboxImg = $('#lightboxImg')

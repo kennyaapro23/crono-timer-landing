@@ -20,7 +20,13 @@ Luego abrí `http://localhost:8200`.
 
 ---
 
-## 2. Publicar en GitHub Pages
+## 2. Demo interactiva
+
+La sección **Demo** de la página reproduce el frontend de CronoTimer con capturas reales del servidor y del cliente. Se puede cambiar entre módulos, pero funciona en modo solo lectura y no modifica ninguna instalación ni base de datos.
+
+---
+
+## 3. Publicar en GitHub Pages
 
 El flujo de `.github/workflows/static.yml` publica la página al subir cambios a `main`. Las descargas públicas se sirven desde el release indicado en `js/config.js`.
 
@@ -28,7 +34,7 @@ El archivo `.nojekyll` ya está incluido para que GitHub Pages no procese el sit
 
 ---
 
-## 3. Configurar la página
+## 4. Configurar la página
 
 Todo lo comercial se edita en **`js/config.js`**:
 
@@ -67,7 +73,7 @@ Cuando publiques el video en YouTube, pegá solo el ID en `tutorial.youtubeId` (
 
 ---
 
-## 4. Instaladores y descargas
+## 5. Instaladores y descargas
 
 La carpeta `downloads/` contiene los archivos de la versión.
 
@@ -94,7 +100,7 @@ Cada tarjeta de descarga incluye el SHA-256 de su instalador. En PowerShell pod�
 
 ---
 
-## 5. Estructura
+## 6. Estructura
 
 ```
 .
