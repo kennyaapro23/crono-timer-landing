@@ -317,6 +317,13 @@
   /* ── Demo funcional: sandbox visual con flujo de servidor y cliente ─────── */
   const demoStage = $('[data-demo-stage]')
   if (demoRoot && demoStage) {
+    const demoModeButtons = $$('[data-demo-mode]', demoRoot)
+    const demoModuleGroups = $$('[data-demo-modules]', demoRoot)
+    const demoModuleButtons = $$('[data-demo-module]', demoRoot)
+    const demoModeLabel = $('[data-demo-mode-label]', demoRoot)
+    const demoTitle = $('[data-demo-title]', demoRoot)
+    const demoPath = $('[data-demo-path]', demoRoot)
+    const demoStateLabel = $('[data-demo-state]', demoRoot)
     const demo = {
       mode: 'server',
       module: 'stations',
@@ -409,14 +416,14 @@
     const renderers = { stations: renderStations, sessions: renderSessions, cash: renderCash, orders: renderOrders, customers: renderCustomers, reports: renderReports, 'client-login': renderClientLogin, 'client-games': renderClientGames, 'client-store': renderClientStore, 'client-session': renderClientSession, 'client-history': renderClientHistory }
 
     const setActiveButtons = () => {
-      modeButtons.forEach(button => {
+      demoModeButtons.forEach(button => {
         const active = button.dataset.demoMode === demo.mode
         button.classList.toggle('is-active', active)
         button.setAttribute('aria-selected', String(active))
         button.tabIndex = active ? 0 : -1
       })
-      moduleGroups.forEach(group => { group.hidden = group.dataset.demoModules !== demo.mode })
-      moduleButtons.forEach(button => {
+      demoModuleGroups.forEach(group => { group.hidden = group.dataset.demoModules !== demo.mode })
+      demoModuleButtons.forEach(button => {
         const active = button.dataset.demoModule === demo.module && button.closest('[data-demo-modules]')?.dataset.demoModules === demo.mode
         button.classList.toggle('is-active', active)
         button.setAttribute('aria-selected', String(active))
@@ -426,10 +433,10 @@
     const renderDemo = () => {
       const item = meta[demo.mode][demo.module]
       if (!item) return
-      modeLabel && (modeLabel.textContent = demo.mode === 'server' ? 'Servidor' : 'Cliente')
-      title && (title.textContent = item.title)
-      path && (path.textContent = item.path)
-      stateLabel && (stateLabel.textContent = item.state)
+      demoModeLabel && (demoModeLabel.textContent = demo.mode === 'server' ? 'Servidor' : 'Cliente')
+      demoTitle && (demoTitle.textContent = item.title)
+      demoPath && (demoPath.textContent = item.path)
+      demoStateLabel && (demoStateLabel.textContent = item.state)
       demoStage.innerHTML = renderers[demo.module]?.() || ''
       setActiveButtons()
     }
@@ -438,8 +445,8 @@
       demo.module = mode === 'server' ? 'stations' : 'client-login'
       renderDemo()
     }
-    modeButtons.forEach(button => button.addEventListener('click', () => setDemoMode(button.dataset.demoMode)))
-    moduleButtons.forEach(button => button.addEventListener('click', () => {
+    demoModeButtons.forEach(button => button.addEventListener('click', () => setDemoMode(button.dataset.demoMode)))
+    demoModuleButtons.forEach(button => button.addEventListener('click', () => {
       const mode = button.closest('[data-demo-modules]')?.dataset.demoModules
       if (mode) demo.mode = mode
       demo.module = button.dataset.demoModule
