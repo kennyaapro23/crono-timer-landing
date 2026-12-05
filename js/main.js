@@ -150,6 +150,7 @@
   /* ── Demo visual del frontend servidor + cliente ───────────────────────── */
   const demoRoot = $('[data-product-demo]')
   if (demoRoot) {
+    try {
     const demoData = {
       server: {
         stations: {
@@ -312,6 +313,9 @@
       setModule(mode, button.dataset.demoModule)
     }))
     setMode('server')
+    } catch (error) {
+      console.error('CronoTimer legacy demo error', error)
+    }
   }
 
   /* ── Demo funcional: sandbox visual con flujo de servidor y cliente ─────── */
