@@ -6,8 +6,8 @@
 
 window.SITE_CONFIG = {
   brand: 'CronoTimer',
-  version: '2.1.7',
-  releaseDate: '03/12/2026',
+  version: '2.1.9',
+  releaseDate: '04/12/2026',
 
   // Contacto comercial
   whatsapp: '51924589730',
@@ -18,30 +18,30 @@ window.SITE_CONFIG = {
   github: {
     owner: 'kennyaapro23',
     repo: 'crono-timer-landing',
-    releaseTag: 'V2.1.7'
+    releaseTag: 'V2.1.9'
   },
 
   // Instaladores disponibles en GitHub Releases
   downloads: {
     server: {
       label: 'Servidor / Panel de administración',
-      file: 'CronoTimer-Setup-2.1.7.exe',
-      local: 'downloads/CronoTimer-Setup-2.1.7.exe',
+      file: 'CronoTimer-Setup-2.1.9.exe',
+      local: 'downloads/CronoTimer-Setup-2.1.9.exe',
       size: '85,8 MiB',
-      sha256: '07C5C8F1D6A47E32062D6E8C155914B535FDEBEFDA3B9A3E2A87E4F57CD0AFA3'
+      sha256: 'C0CB828590BF2C9B6EA959C23E7BC0B983EC3FCF1040A9A6723EE025AAF0F320'
     },
 
     client: {
       label: 'Cliente para cada PC',
-      file: 'CronoTimer.Client.Setup.2.1.7.exe',
-      local: 'downloads/CronoTimer.Client.Setup.2.1.7.exe',
+      file: 'CronoTimer Client Setup 2.1.9.exe',
+      local: 'downloads/CronoTimer Client Setup 2.1.9.exe',
       size: '79,8 MiB',
-      sha256: 'BDE509A1405C5CFE442826C5A6D3B63A3E9DD97D2B7B535BAA4068712AE2DF9C'
+      sha256: '5A6F4A6B480B0CB4B2A36A58E6EC60C569AC9F2BC450CD0132C4AD8ACCB71BA3'
     },
     bundle: {
       label: 'Servidor y cliente',
-      file: 'CronoTimer-Instaladores-2.1.7.zip',
-      local: 'downloads/CronoTimer-Instaladores-2.1.7.zip'
+      file: 'CronoTimer-Instaladores-2.1.9.zip',
+      local: 'downloads/CronoTimer-Instaladores-2.1.9.zip'
     }
   },
 
