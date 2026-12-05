@@ -437,7 +437,12 @@
       demoTitle && (demoTitle.textContent = item.title)
       demoPath && (demoPath.textContent = item.path)
       demoStateLabel && (demoStateLabel.textContent = item.state)
-      demoStage.innerHTML = renderers[demo.module]?.() || ''
+      try {
+        demoStage.innerHTML = renderers[demo.module]?.() || ''
+      } catch (error) {
+        console.error('CronoTimer demo render error', error)
+        demoStage.innerHTML = '<div class="sandbox-error"><strong>No se pudo cargar esta vista de demo.</strong><span>Recarga la página para intentarlo de nuevo.</span></div>'
+      }
       setActiveButtons()
     }
     const setDemoMode = mode => {
