@@ -43,8 +43,8 @@ window.SITE_CONFIG = {
       label: 'App móvil (Android)',
       file: 'CronoTimer-Mobile-1.0.4.apk',
       local: 'downloads/CronoTimer-Mobile-1.0.4.apk',
-      size: '65,8 MiB',
-      sha256: 'B91F9BB2CE635D510384A9BF6CD835745485AD7C5C33F0FEC30BAA531ABA7888'
+      size: '65,9 MiB',
+      sha256: '796A52F45A095906E14EDD5346CF21EED08A9949E6AC436C91569D1F0B842029'
     },
 
     bundle: {
