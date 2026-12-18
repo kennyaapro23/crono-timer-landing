@@ -6,8 +6,8 @@
 
 window.SITE_CONFIG = {
   brand: 'CronoTimer',
-  version: '2.1.9',
-  releaseDate: '04/12/2026',
+  version: '2.1.11',
+  releaseDate: '17/12/2026',
 
   // Contacto comercial
   whatsapp: '51924589730',
@@ -18,30 +18,39 @@ window.SITE_CONFIG = {
   github: {
     owner: 'kennyaapro23',
     repo: 'crono-timer-landing',
-    releaseTag: 'V2.1.9'
+    releaseTag: 'V2.1.11'
   },
 
   // Instaladores disponibles en GitHub Releases
   downloads: {
     server: {
       label: 'Servidor / Panel de administración',
-      file: 'CronoTimer-Setup-2.1.9.exe',
-      local: 'downloads/CronoTimer-Setup-2.1.9.exe',
-      size: '85,8 MiB',
-      sha256: 'C0CB828590BF2C9B6EA959C23E7BC0B983EC3FCF1040A9A6723EE025AAF0F320'
+      file: 'CronoTimer-Setup-2.1.11.exe',
+      local: 'downloads/CronoTimer-Setup-2.1.11.exe',
+      size: '85,9 MiB',
+      sha256: '5A9A581F052776DE8F31F36FADE726CF58D48A5F50EF730E075ADCCC9F6895BC'
     },
 
     client: {
       label: 'Cliente para cada PC',
-      file: 'CronoTimer.Client.Setup.2.1.9.exe',
-      local: 'downloads/CronoTimer Client Setup 2.1.9.exe',
-      size: '79,8 MiB',
-      sha256: '5A6F4A6B480B0CB4B2A36A58E6EC60C569AC9F2BC450CD0132C4AD8ACCB71BA3'
+      file: 'CronoTimer-Client-Setup-2.1.11.exe',
+      local: 'downloads/CronoTimer-Client-Setup-2.1.11.exe',
+      size: '79,9 MiB',
+      sha256: '5FD0D963EC5604EAB8E92FB25E213BF1946AE8B47F20FB990489EC8E83DBA3D1'
     },
+
+    mobile: {
+      label: 'App móvil (Android)',
+      file: 'CronoTimer-Mobile-1.0.4.apk',
+      local: 'downloads/CronoTimer-Mobile-1.0.4.apk',
+      size: '65,8 MiB',
+      sha256: 'B91F9BB2CE635D510384A9BF6CD835745485AD7C5C33F0FEC30BAA531ABA7888'
+    },
+
     bundle: {
       label: 'Servidor y cliente',
-      file: 'CronoTimer-Instaladores-2.1.9.zip',
-      local: 'downloads/CronoTimer-Instaladores-2.1.9.zip'
+      file: 'CronoTimer-Instaladores-2.1.11.zip',
+      local: 'downloads/CronoTimer-Instaladores-2.1.11.zip'
     }
   },
 
