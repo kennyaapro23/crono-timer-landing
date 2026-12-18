@@ -44,7 +44,7 @@ window.SITE_CONFIG = {
       file: 'CronoTimer-Mobile-1.0.4.apk',
       local: 'downloads/CronoTimer-Mobile-1.0.4.apk',
       size: '65,9 MiB',
-      sha256: '796A52F45A095906E14EDD5346CF21EED08A9949E6AC436C91569D1F0B842029'
+      sha256: 'FDD147999AC143BDF39B2E6298F076993701DB2F01928C7526F720C0D934309B'
     },
 
     bundle: {
